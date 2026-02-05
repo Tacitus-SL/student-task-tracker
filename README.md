@@ -1,12 +1,13 @@
-# CS_2025 Project: Student Task Tracker
-
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/DESIFpxz)
+# Student Task Tracker
 
 ## Description
 
 **Student Task Tracker** is a simple web application for students to manage their academic tasks.  
 Users can create, edit, and delete tasks, assign them to specific subjects and deadlines, and mark their completion status.  
 The app helps students stay organized and ensures they never miss important deadlines.
+
+## Educational Project
+Developed as part of Programming Fundamentals course at NUP 2025.
 
 ## Features
 
@@ -57,28 +58,9 @@ Run unit tests with pytest:
 pytest unit_tests.py
 ```
 
-## Success Criteria
-
-The project will be considered successful if:
-
-* The application runs in Docker and is accessible locally or online.
-* Users can perform CRUD operations (Create, Read, Update, Delete) on tasks.
-* Tests and CI are configured and working.
-* A clear and complete README file is provided.
-
-## Deployed Application
-The Student Task Tracker is deployed online and can be accessed via the following link:
-
-https://cs-project-2025-tacitus-sl-production.up.railway.app/
-
-This deployment allows you to:
-* Access the app from any browser without installing anything locally.
-* Test all features, including creating, editing, and deleting tasks.
-* Explore the live interface and verify that all functionalities work as intended.
-
 ## CI/CD Pipeline
 
-This project uses **GitHub Actions** together with **Railway** for continuous integration and deployment.
+This project uses **GitHub Actions** for continuous integration.
 
 ### GitHub Actions
 
@@ -90,8 +72,29 @@ The workflow runs automatically on every push to the repository and includes the
 
 All workflow runs are visible in the **Actions** tab of the GitHub repository, and must pass for the project to be considered fully functional.
 
-### Deployment with Railway
 
-The Docker image is deployed to **Railway.app**, making the application accessible online.  
-Railway automatically updates the deployment whenever new changes are pushed to the main branch, ensuring that the online version always reflects the latest stable code.
+## Project Structure
+```
+.
+├── client.py                # Client-side script for interacting with the server (HTTP requests)
+├── server.py                # Main backend server (application logic and routes)
+├── Dockerfile               # Docker configuration for containerizing the application
+├── Docs.md                  # Project documentation (API routes, descriptions, examples)
+├── README.md                # Project overview, setup, and usage instructions
+├── requirements.txt         # Python project dependencies
+├── log_config.py            # Application logging configuration
+├── unit_tests.py            # Unit tests for validating application logic
+├── instance/
+│   └── tasks.db             # SQLite database storing academic tasks
+├── static/
+│   └── css/
+│       └── style.css        # CSS styles for HTML templates
+├── templates/
+│   ├── base.html            # Base HTML template
+│   ├── index.html           # Main page displaying the list of tasks
+│   ├── add_task.html        # Page for adding a new task
+│   ├── edit_task.html       # Page for editing an existing task
+│   ├── delete_task.html     # Task deletion confirmation page
+│   └── complete_task.html   # Page for marking a task as completed
 
+```
